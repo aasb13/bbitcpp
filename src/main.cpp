@@ -1,9 +1,13 @@
-#include <GLFW/glfw3.h>
-#include <iostream>
-
 #ifdef _WIN32
 #include <windows.h>
 #endif
+
+#include <GLFW/glfw3.h>
+#include <iostream>
+
+#include <sdk_api.h>
+#include <cmn_type.h>
+#include <lib_export.h>
 
 int main() {
     // Initialize GLFW
