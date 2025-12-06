@@ -295,17 +295,23 @@ int main() {
     artifactDetectSetting.num_wins_for_quality_avg = 125;
     artifactDetectSetting.hanning_win_spectrum = true;
 
-    ShortArtifactDetectSetting shortArtifactDetectSetting{};
-    shortArtifactDetectSetting.ampl_art_detect_win_size = 200;
-    shortArtifactDetectSetting.ampl_art_zerod_area = 200;
-    shortArtifactDetectSetting.ampl_art_extremum_border = 25;
+    #ifndef _WIN32
+        ShortArtifactDetectSetting shortArtifactDetectSetting{};
+        shortArtifactDetectSetting.ampl_art_detect_win_size = 200;
+        shortArtifactDetectSetting.ampl_art_zerod_area = 200;
+        shortArtifactDetectSetting.ampl_art_extremum_border = 25;
+    #endif
 
     MentalAndSpectralSetting mentalAndSpectralSetting{};
     mentalAndSpectralSetting.n_sec_for_averaging = 2;
     mentalAndSpectralSetting.n_sec_for_instant_estimation = 2;
 
     EMOpStatus opSt;
-    mathLib = createMathLib(mathLibSetting, artifactDetectSetting, shortArtifactDetectSetting, mentalAndSpectralSetting, &opSt);
+    #ifndef _WIN32
+        mathLib = createMathLib(mathLibSetting, artifactDetectSetting, shortArtifactDetectSetting, mentalAndSpectralSetting, &opSt);
+    #else
+        mathLib = createMathLib(mathLibSetting, artifactDetectSetting, mentalAndSpectralSetting, &opSt);
+    #endif
     if (!opSt.Success) {
         std::cerr << "Failed to create MathLib: " << opSt.ErrorMsg << std::endl;
         return 1;
