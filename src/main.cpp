@@ -106,7 +106,7 @@ void SignalCallback(Sensor* sensor, BrainBitSignalData* data, int32_t size, void
 		double concentrationIndex = beta / (theta + alpha);
         double relaxationIndex = alpha / beta;
         double cognitiveLoad = beta + gamma;
-
+//
 		std::cout << "Delta: " << spectralData[i].Delta * 100.0 << "%" << std::endl;
 		std::cout << "Theta: " << spectralData[i].Theta * 100.0 << "%" << std::endl;
 		std::cout << "Alpha: " << spectralData[i].Alpha * 100.0 << "%" << std::endl;
