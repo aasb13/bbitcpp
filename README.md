@@ -2,7 +2,7 @@
 
 A small C++ bridge between a **BrainBit EEG headband** and anything that can open a TCP socket. It connects to one BrainBit device over Bluetooth LE, forwards the vendor SDK callbacks as compact binary packets on port **9900**, and computes EEG band powers with the vendor's *EmotionsStateArtifacts* library.
 
-> **Status: experimental.** This was written during the Cybergarden hackathon as a workaround for the official, proprietary SDK samples. It is not affiliated with or supported by the device vendor, and the hardware itself is prone to disconnects and inconsistent readings. Use it for experiments, not for anything clinical.
+> **Status: experimental.** This was my **first hackathon** (Cybergarden), written as a workaround for the official, proprietary SDK samples. It is not affiliated with or supported by the device vendor, and the hardware itself is prone to disconnects and inconsistent readings. Use it for experiments, not for anything clinical.
 
 ## Why this exists
 
