@@ -4,6 +4,8 @@ A small C++ bridge between a **BrainBit EEG headband** and anything that can ope
 
 > **Status: experimental.** This was my **first hackathon** (Cybergarden), written as a workaround for the official, proprietary SDK samples. It is not affiliated with or supported by the device vendor, and the hardware itself is prone to disconnects and inconsistent readings. Use it for experiments, not for anything clinical.
 
+> **Outcome:** no prize. I'm angry that none of the hackathons won anything.
+
 ## Why this exists
 
 The official SDK is closed-source, its samples assume Visual Studio 2019 on Windows, its CMake examples are incomplete, its Linux D-Bus integration is unreliable, and its documentation is poor. This project replaces the sample app with a single C++17 binary built by Meson, with a simple socket interface that any language can consume.
